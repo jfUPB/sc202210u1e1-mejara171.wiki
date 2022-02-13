@@ -1,8 +1,8 @@
 _(Mencionamos la posición donde la CPU interpreta que es la pantalla, guardo la posición en D y me dirijo a la posición 0. Se inicia contador)_
-   @16384 (Pantalla) 
-    D=A
-    @0
-    M=D
+>    @16384 (Pantalla) 
+>     D=A
+>     @0
+>     M=D
 
 _(Mencionamos la posición donde se almacena el teclado, y luego la posición donde se detecta la tecla F. Con esta información ya la CPU sabe donde se ubica la tecla F y si la presiono, el programa continuará ya que 0-0=0)_
     @24576 (Teclado)
