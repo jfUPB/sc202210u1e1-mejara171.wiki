@@ -5,8 +5,6 @@ _(Mencionamos la posición donde la CPU interpreta que es la pantalla, guardo la
      @0
      M=D
 
-
-
 _(Mencionamos la posición donde se almacena el teclado, y luego la posición donde se detecta la tecla F. Con esta información, la CPU detectará si se presiona la tecla F y en caso tal, el programa continuará ya que D=70-70, lo que permitirá que el salto se de. En la posición 18, se almacenará la información para llenar la pantalla.)_
 
     @24576 (Teclado)
@@ -28,21 +26,22 @@ _(Se menciona de nuevo el teclado y aparece la tecla C almacenada en la posició
     @4 (Compruebo cual tecla es presionada)
     0;JMP
 
-_(Si la tecla presionada es C, lo que deseo es que la pantalla se llene de pixeles negros. Esto lo hago con M=-1 ya que representará 16bits de negro en la pantalla y el ciclo terminará cuando el contador llegue a 0)_
+_(Si la tecla presionada es C, lo que deseo es que la pantalla se llene de pixeles negros. Esto lo hago con M=-1 ya que representará 16bits de negro en la pantalla)_
 
     @1
     M=-1 
     @26 (llenar pantalla) 
     0;JMP
 
-_(Si la tecla presionada es F, lo que deseo es que la pantalla se llene de pixeles blanco o borre la información. Esto lo hago con M=0ya que representará 16bits de negro en la pantalla y el ciclo terminará cuando el contador llegue a 0)_
+_(Si la tecla presionada es F, lo que deseo es que la pantalla se llene de pixeles blanco o borre la información. Esto lo hago con M=0 ya que borrará los bits de la pantalla)_
 
     @1
     M=0 
     @26 (Llenar pantalla) 
     0;JMP
 
-()
+_(En caso de que la tecla C o F sean presionadas, la CPU empezará a llenar la pantalla o vaciarla. La CPU empieza a contar en la pantalla y lo hace en la posición inicial de 16834, sumando +1 cada vez que 16bits de información se representen en la pantalla. Esto lo hará hasta que llegue a 24576, ya que en este punto, los 8192 pixeles de la pantalla estarán en negro y por lo tanto, 16384+8192=24576, posición que coincide con la información del teclado)_
+
     @1
     D=M
     @0
@@ -50,7 +49,7 @@ _(Si la tecla presionada es F, lo que deseo es que la pantalla se llene de pixel
     M=D
     @0
     D=M+1
-    @24576
+    @24576 (Teclado)
     D=A-D
     @0
     M=M+1
@@ -58,6 +57,7 @@ _(Si la tecla presionada es F, lo que deseo es que la pantalla se llene de pixel
     @26 (llenar pantalla) 
     D;JGT
 
-()
+_(Se reiniciará el ciclo para ver si se presiona la tecla F o C, sea para llenar o vaciar la pantalla)_
+
     @0 (Resetear el ciclo) 
     0;JMP
