@@ -1,4 +1,7 @@
 _(Mencionamos la posición donde la CPU interpreta que es la pantalla, guardo la posición en D y me dirijo a la posición 0. Se inicia contador.  Ya que la pantalla está compuesta de 256x512 y en total, son 131072 bits, un pixel por lo tanto, será información de 16bits, que, si lo dividimos 13107/16=8192pixeles que compondrán la pantalla)_
+![Screenshot_100](https://user-images.githubusercontent.com/68623374/153784864-21f53f0f-acef-462f-aca5-2fea873597ed.png)
+
+
 
      @16384 (Pantalla)
      D=A
